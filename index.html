@@ -87,16 +87,16 @@
             <p id="alertText">Sistem mendeteksi file ilegal bermuka gemas. Silakan bersihkan untuk keluar.</p>
             
             <div class="photo-frame">
-                <img src="foto1.jpg" class="active" id="img1">
-                <img src="foto2.jpg" id="img2">
-                <img src="foto3.jpg" id="img3">
-                <img src="foto4.jpg" id="img4">
-                <img src="foto5.jpg" id="img5">
-                <img src="foto6.jpg" id="img6">
-                <img src="foto7.jpg" id="img7">
-                <img src="foto8.jpg" id="img8">
-                <img src="foto9.jpg" id="img9">
-                <img src="foto10.jpg" id="img10">
+                <img src="foto1.jpeg" class="active" id="img1">
+                <img src="foto2.jpeg" id="img2">
+                <img src="foto3.jpeg" id="img3">
+                <img src="foto4.jpeg" id="img4">
+                <img src="foto5.jpeg" id="img5">
+                <img src="foto6.jpeg" id="img6">
+                <img src="foto7.jpeg" id="img7">
+                <img src="foto8.jpeg" id="img8">
+                <img src="foto9.jpeg" id="img9">
+                <img src="foto10.jpeg" id="img10">
             </div>
 
             <button class="btn-prank" onclick="bersihkanVirus()" id="actionBtn">Bersihkan Virus (0/10)</button>
@@ -165,30 +165,25 @@
         function bersihkanVirus() {
             clickCount++;
             
-            // Putar musik otomatis pas klik pertama
             if (clickCount === 1) {
                 const sound = document.getElementById("backSound");
                 sound.play().catch(e => console.log("Audio autoplay diblokir browser"));
             }
 
             if (clickCount < totalPhotos) {
-                // Ganti pesan teks berdasarkan urutan klik
                 document.getElementById("alertText").innerText = alertMessages[clickCount - 1] || "Membersihkan file sisa...";
                 document.getElementById("actionBtn").innerText = `Bersihkan Virus (${clickCount}/10)`;
                 
-                // Ganti foto ke urutan berikutnya
                 for (let i = 1; i <= totalPhotos; i++) {
                     document.getElementById(`img${i}`).classList.remove("active");
                 }
                 document.getElementById(`img${clickCount + 1}`).classList.add("active");
                 
-                // Efek getar layar tiap klik
                 const box = document.getElementById("alertBox");
                 box.classList.add("shake");
                 setTimeout(() => box.classList.remove("shake"), 500);
 
             } else {
-                // Masuk ke Halaman Akhir (Sweet Ending)
                 document.getElementById("prank-screen").style.display = "none";
                 document.getElementById("ending-screen").style.display = "flex";
             }
